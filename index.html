@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stock Market Prediction Game</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>📈 Stock Market Prediction Game</h1>
+            <p>Predict if stock prices will go up or down!</p>
+        </header>
+
+        <main>
+            <!-- Stock Ticker Input Section -->
+            <div class="input-section" id="inputSection">
+                <div class="input-group">
+                    <label for="stockTicker">Enter Stock Ticker Symbol:</label>
+                    <input type="text" id="stockTicker" placeholder="e.g., MSFT, AAPL, GOOGL" maxlength="10">
+                    <button id="startGame">Start Game</button>
+                </div>
+                <div id="errorMessage" class="error-message"></div>
+            </div>
+
+            <!-- Game Section -->
+            <div class="game-section" id="gameSection" style="display: none;">
+                <div class="game-info">
+                    <div class="info-card">
+                        <h3 id="stockSymbol">STOCK</h3>
+                        <p>Current Date: <span id="currentDate"></span></p>
+                        <p>Score: <span id="score">0</span></p>
+                    </div>
+                </div>
+
+                <!-- Chart Container -->
+                <div class="chart-container">
+                    <canvas id="stockChart"></canvas>
+                </div>
+
+                <!-- Prediction Section -->
+                <div class="prediction-section" id="predictionSection">
+                    <h3>What do you think will happen tomorrow?</h3>
+                    <div class="prediction-buttons">
+                        <button id="predictUp" class="predict-btn up">📈 Price will go UP</button>
+                        <button id="predictDown" class="predict-btn down">📉 Price will go DOWN</button>
+                    </div>
+                </div>
+
+                <!-- Result Section -->
+                <div class="result-section" id="resultSection" style="display: none;">
+                    <div id="resultMessage"></div>
+                    <button id="nextDay">Continue to Next Day</button>
+                    <button id="newGame">Start New Game</button>
+                </div>
+            </div>
+
+            <!-- Loading Section -->
+            <div class="loading" id="loading" style="display: none;">
+                <div class="spinner"></div>
+                <p>Loading stock data...</p>
+            </div>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
